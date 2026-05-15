@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集 - 嵌入式全栈开发</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            float: right;
+            margin-top: 5px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .skills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .skill-tag {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #00d4ff;
+        }
+
+        .projects-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            border-radius: 2px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .project-image {
+            height: 200px;
+            background: linear-gradient(135deg, #00d4ff 0%, #7b2cbf 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-category {
+            font-size: 12px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .project-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .project-description {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-section {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .contact-section p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .contact-link {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 12px 30px;
+            border-radius: 30px;
+            color: #00d4ff;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .contact-link:hover {
+            background: rgba(0, 212, 255, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+        }
+
+        .project-card {
+            cursor: pointer;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #00d4ff;
+        }
+
+        .modal-category {
+            font-size: 12px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .modal-image {
+            height: 200px;
+            background: linear-gradient(135deg, #00d4ff 0%, #7b2cbf 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+        }
+
+        .modal-section h4 {
+            font-size: 16px;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-section p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .modal-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .modal-tech-item {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #00d4ff;
+        }
+
+        .modal-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .modal-features li {
+            padding: 8px 0;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .modal-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                float: none;
+                text-align: center;
+                margin-top: 15px;
+            }
+
+            nav a {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-header, .modal-body {
+                padding: 20px;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const projectCards = document.querySelectorAll('.project-card');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalClose = document.querySelector('.modal-close');
+
+            const projectData = [
+                {
+                    category: '嵌入式',
+                    title: 'ESP32 智能家居控制系统',
+                    icon: '🔧',
+                    description: '基于ESP-IDF框架开发的智能家居控制节点，集成温湿度传感器、继电器控制、蓝牙配网与MQTT远程通信功能。',
+                    tech: ['ESP32', 'ESP-IDF', 'MQTT', 'BLE', 'FreeRTOS'],
+                    features: ['温湿度实时监测', '继电器智能控制', '蓝牙配网功能', 'MQTT远程通信', '低功耗优化'],
+                    details: '该项目是一个完整的智能家居控制解决方案，采用ESP32作为主控芯片，通过DHT11传感器采集环境温湿度数据，通过继电器模块控制家用电器开关。系统支持蓝牙配网，用户可通过手机APP快速配置WiFi网络。数据通过MQTT协议上传至云端，实现远程监控和控制功能。'
+                },
+                {
+                    category: '车载系统',
+                    title: 'Qt 车载信息娱乐系统',
+                    icon: '🚗',
+                    description: '基于Qt/QML开发的车载信息娱乐系统，包含导航、多媒体、空调控制、蓝牙连接、倒车影像等功能模块。',
+                    tech: ['Qt 6', 'QML', 'C++', 'CAN Bus', '多媒体'],
+                    features: ['GPS导航', '多媒体播放', '空调控制', '蓝牙连接', '倒车影像'],
+                    details: '车载信息娱乐系统采用Qt 6框架开发，使用QML实现现代化UI界面。系统支持CAN总线通信，可实时获取车辆状态信息。多媒体模块支持多种音频格式播放，导航模块集成地图显示和路线规划功能。'
+                },
+                {
+                    category: '桌面应用',
+                    title: '上位机监控软件',
+                    icon: '💻',
+                    description: 'Python开发的工业上位机监控系统，支持CAN总线数据解析、Modbus RTU通信、设备管理与数据持久化存储。',
+                    tech: ['Python', 'PyQt', 'CAN Bus', 'Modbus', 'SQLite'],
+                    features: ['CAN总线解析', 'Modbus RTU通信', '实时数据监控', '设备管理', '数据存储'],
+                    details: '上位机监控软件采用Python和PyQt开发，支持CAN总线和Modbus RTU两种工业通信协议。系统提供实时数据监控界面，支持设备状态管理和历史数据查询功能。数据通过SQLite数据库持久化存储。'
+                },
+                {
+                    category: '移动端',
+                    title: 'Android 应用开发',
+                    icon: '📱',
+                    description: '基于Android原生开发框架的移动应用，具备良好的用户体验与系统集成能力。',
+                    tech: ['Android', 'Java', 'Kotlin', 'Gradle'],
+                    features: ['原生UI设计', '系统集成', '网络通信', '数据存储', '性能优化'],
+                    details: 'Android应用采用原生开发框架，支持Java和Kotlin混合编程。应用具备良好的用户界面设计和流畅的交互体验，支持网络请求、本地数据存储和系统级功能集成。'
+                },
+                {
+                    category: '小程序',
+                    title: '微信小程序',
+                    icon: '💬',
+                    description: '基于微信小程序框架开发的轻量级应用，包含前端界面与后端API对接。',
+                    tech: ['微信小程序', 'JavaScript', 'Java', 'MySQL'],
+                    features: ['用户界面', 'API对接', '数据展示', '用户交互', '性能优化'],
+                    details: '微信小程序项目包含完整的前端界面和后端API对接。前端采用小程序原生框架开发，后端使用Java Spring Boot构建RESTful API，数据存储使用MySQL数据库。'
+                },
+                {
+                    category: '基础开发',
+                    title: 'C语言基础项目',
+                    icon: '⚙️',
+                    description: 'C语言编程练习项目，涵盖数据结构、算法实现与嵌入式基础编程技能。',
+                    tech: ['C语言', '数据结构', '算法'],
+                    features: ['数据结构实现', '算法练习', '嵌入式编程', '内存管理', '指针操作'],
+                    details: 'C语言基础项目包含多种数据结构实现（链表、栈、队列、二叉树等）和经典算法练习（排序、查找、动态规划等）。项目注重嵌入式编程规范，包含内存管理和指针操作的最佳实践。'
+                }
+            ];
+
+            projectCards.forEach((card, index) => {
+                card.addEventListener('click', function() {
+                    const data = projectData[index];
+                    document.querySelector('.modal-category').textContent = data.category;
+                    document.querySelector('.modal-title').textContent = data.title;
+                    document.querySelector('.modal-image').textContent = data.icon;
+                    document.querySelector('.modal-description').textContent = data.description;
+                    document.querySelector('.modal-details').textContent = data.details;
+                    
+                    const techContainer = document.querySelector('.modal-tech');
+                    techContainer.innerHTML = '';
+                    data.tech.forEach(tech => {
+                        const techItem = document.createElement('span');
+                        techItem.className = 'modal-tech-item';
+                        techItem.textContent = tech;
+                        techContainer.appendChild(techItem);
+                    });
+
+                    const featuresContainer = document.querySelector('.modal-features');
+                    featuresContainer.innerHTML = '';
+                    data.features.forEach(feature => {
+                        const li = document.createElement('li');
+                        li.textContent = feature;
+                        featuresContainer.appendChild(li);
+                    });
+
+                    modalOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            modalClose.addEventListener('click', function() {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    modalOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">JARVIS</div>
+            <nav>
+                <a href="#home">首页</a>
+                <a href="#projects">项目</a>
+                <a href="#contact">联系</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>嵌入式全栈开发</h1>
+            <p>专注于物联网、嵌入式系统与智能设备开发，拥有丰富的硬件驱动、通信协议与跨平台应用开发经验</p>
+            <div class="skills">
+                <span class="skill-tag">ARM Cortex-M</span>
+                <span class="skill-tag">ESP32</span>
+                <span class="skill-tag">Qt/QML</span>
+                <span class="skill-tag">FreeRTOS</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">BLE/MQTT</span>
+                <span class="skill-tag">Android</span>
+                <span class="skill-tag">微信小程序</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title">项目作品</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">🔧</div>
+                    <div class="project-content">
+                        <div class="project-category">嵌入式</div>
+                        <h3 class="project-title">ESP32 智能家居控制系统</h3>
+                        <p class="project-description">基于ESP-IDF框架开发的智能家居控制节点，集成温湿度传感器、继电器控制、蓝牙配网与MQTT远程通信功能。</p>
+                        <div class="project-tech">
+                            <span class="tech-item">ESP32</span>
+                            <span class="tech-item">ESP-IDF</span>
+                            <span class="tech-item">MQTT</span>
+                            <span class="tech-item">BLE</span>
+                            <span class="tech-item">FreeRTOS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🚗</div>
+                    <div class="project-content">
+                        <div class="project-category">车载系统</div>
+                        <h3 class="project-title">Qt 车载信息娱乐系统</h3>
+                        <p class="project-description">基于Qt/QML开发的车载信息娱乐系统，包含导航、多媒体、空调控制、蓝牙连接、倒车影像等功能模块。</p>
+                        <div class="project-tech">
+                            <span class="tech-item">Qt 6</span>
+                            <span class="tech-item">QML</span>
+                            <span class="tech-item">C++</span>
+                            <span class="tech-item">CAN Bus</span>
+                            <span class="tech-item">多媒体</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">💻</div>
+                    <div class="project-content">
+                        <div class="project-category">桌面应用</div>
+                        <h3 class="project-title">上位机监控软件</h3>
+                        <p class="project-description">Python开发的工业上位机监控系统，支持CAN总线数据解析、Modbus RTU通信、设备管理与数据持久化存储。</p>
+                        <div class="project-tech">
+                            <span class="tech-item">Python</span>
+                            <span class="tech-item">PyQt</span>
+                            <span class="tech-item">CAN Bus</span>
+                            <span class="tech-item">Modbus</span>
+                            <span class="tech-item">SQLite</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">📱</div>
+                    <div class="project-content">
+                        <div class="project-category">移动端</div>
+                        <h3 class="project-title">Android 应用开发</h3>
+                        <p class="project-description">基于Android原生开发框架的移动应用，具备良好的用户体验与系统集成能力。</p>
+                        <div class="project-tech">
+                            <span class="tech-item">Android</span>
+                            <span class="tech-item">Java</span>
+                            <span class="tech-item">Kotlin</span>
+                            <span class="tech-item">Gradle</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">💬</div>
+                    <div class="project-content">
+                        <div class="project-category">小程序</div>
+                        <h3 class="project-title">微信小程序</h3>
+                        <p class="project-description">基于微信小程序框架开发的轻量级应用，包含前端界面与后端API对接。</p>
+                        <div class="project-tech">
+                            <span class="tech-item">微信小程序</span>
+                            <span class="tech-item">JavaScript</span>
+                            <span class="tech-item">Java</span>
+                            <span class="tech-item">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">⚙️</div>
+                    <div class="project-content">
+                        <div class="project-category">基础开发</div>
+                        <h3 class="project-title">C语言基础项目</h3>
+                        <p class="project-description">C语言编程练习项目，涵盖数据结构、算法实现与嵌入式基础编程技能。</p>
+                        <div class="project-tech">
+                            <span class="tech-item">C语言</span>
+                            <span class="tech-item">数据结构</span>
+                            <span class="tech-item">算法</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>联系我</h2>
+            <p>欢迎交流嵌入式开发、物联网技术与项目合作</p>
+            <div class="contact-links">
+                <a href="#" class="contact-link">GitHub</a>
+                <a href="#" class="contact-link">邮箱</a>
+                <a href="#" class="contact-link">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 JARVIS. All rights reserved.</p>
+    </footer>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-close">&times;</div>
+            <div class="modal-header">
+                <div class="modal-category">嵌入式</div>
+                <h2 class="modal-title">项目标题</h2>
+                <div class="modal-image">🔧</div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>项目描述</h4>
+                    <p class="modal-description">项目描述内容</p>
+                </div>
+                <div class="modal-section">
+                    <h4>技术栈</h4>
+                    <div class="modal-tech"></div>
+                </div>
+                <div class="modal-section">
+                    <h4>功能特性</h4>
+                    <ul class="modal-features"></ul>
+                </div>
+                <div class="modal-section">
+                    <h4>项目详情</h4>
+                    <p class="modal-details">项目详细介绍</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
